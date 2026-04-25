@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💜</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #5a2a82, #8a4fff);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.box {
+    background: rgba(255,255,255,0.12);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    margin: auto;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    background: #c084fc;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden { display:none; }
+
+/* 🌸 flowers animation */
+.flower {
+    font-size: 30px;
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💜 A Little Game For You</h1>
+
+<!-- SCREEN 1 -->
+<div class="box" id="s1">
+<h2>💜 Welcome honey</h2>
+<p>I made this just for you…</p>
+<p>Because someone very special deserves something special 💫</p>
+<button onclick="go(1,2)">Start</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="box hidden" id="s2">
+<h2>🧠 Decode me</h2>
+<p>12 - 12 - 15 - 22 - 5 - 25 - 15 - 21</p>
+<input id="q2" placeholder="type the phrase">
+<button onclick="check2()">Unlock</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="box hidden" id="s3">
+<h2>🌸</h2>
+<p class="flower">🌸 💜 🌸 💜 🌸</p>
+<p>Good boy…</p>
+<p>Now you know that I love you hehe 💜</p>
+<button onclick="go(3,4)">Next</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="box hidden" id="s4">
+<h2>🧠 A little math for you</h2>
+<p>If I think about you 24 hours a day<br>and 7 days a week…</p>
+<p>How much do I think about you in total?</p>
+<input id="q4" placeholder="answer">
+<button onclick="check4()">Check</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="box hidden" id="s5">
+<h2>💜 Good Boy yayyy</h2>
+<p class="flower">🌸💜🌸💜🌸💜</p>
+<p>You are doing so well…</p>
+<p>I’m proud of you 💜</p>
+<button onclick="go(5,6)">Next</button>
+</div>
+
+<!-- SCREEN 6 FOOTBALL -->
+<div class="box hidden" id="s6">
+<h2>⚽ For my footballer</h2>
+
+<p>Yes or No?</p>
+<p>I support your passion for football even if I don’t always understand it 💜</p>
+
+<button onclick="go(6,7)">YES 💜</button>
+<button onclick="go(6,7)">YES 💜</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="box hidden" id="s7">
+<h2>💌 For you</h2>
+
+<p>
+i was studying math then i saw the lap top .. hehehhe i was like hummm let's do it 
+i wanna tell you that Even if we only knew each other for a short time…<br><br>
+
+I feel like I already know your heart sajoudi<br><br>
+
+You are special and worth so much more than you think.<br><br>
+
+When you solve this I just want you to feel peace.<br>
+I want you to smile without thinking too much.<br><br>
+
+And I want you to know something very simple:<br><br>
+
+<b>I care about you A lot  💜</b>
+</p>
+
+</div>
+
+<script>
+
+// navigation
+function go(from,to){
+    document.getElementById("s"+from).classList.add("hidden");
+    document.getElementById("s"+to).classList.remove("hidden");
+}
+
+// SCREEN 2
+function check2(){
+    let a = document.getElementById("q2").value.toLowerCase();
+
+    if(a == "i love you"){
+        go(2,3);
+    } else {
+        alert("Try again 💜");
+    }
+}
+
+// SCREEN 4 (math)
+function check4(){
+    let a = document.getElementById("q4").value;
+
+    if(a == "168"){
+        go(4,5);
+    } else {
+        alert("Think sweetly 💜");
+    }
+}
+
+</script>
+
+</body>
+</html>
